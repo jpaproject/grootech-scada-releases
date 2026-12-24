@@ -1,40 +1,23 @@
-# Grootech SCADA / HMI Platform — Public Releases
+# Grootech SCADA — Official Binary Downloads (`v1.0.0`)
 
-Repository ini menyediakan **installer / binary siap pakai** (single-file executable, tanpa perlu Go atau Node.js) untuk **Grootech SCADA**.
+Repo publik ini menyediakan file rilis siap pakai untuk **Grootech SCADA / HMI Platform** (Windows & Linux x64) tanpa perlu akses ke source code private.
 
-## Download Versi Terbaru (1.0.0)
+## Download `v1.0.0`
 
-| Platform | Arsitektur | File Binary | Link Download |
-| :--- | :--- | :--- | :--- |
-| **Windows** | `x86_64 (amd64)` | `grootech-scada-windows-amd64.exe` | [Download for Windows (.exe)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-windows-amd64.exe) |
-| **Linux / VPS** | `x86_64 (amd64)` | `grootech-scada-linux-amd64` | [Download for Linux (amd64)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-linux-amd64) |
-| **Release Page** | — | Detail & Checksums | [Releases v1.0.0](https://github.com/jpaproject/grootech-scada-releases/releases/tag/v1.0.0) |
+| Platform / Paket | File | Direct Download |
+| :--- | :--- | :--- |
+| **Windows Lengkap (Binary + Shortcut Service)** | `grootech-scada-windows-amd64.zip` | [Download Windows Bundle (.zip)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-windows-amd64.zip) |
+| **Windows Binary Saja** | `grootech-scada-windows-amd64.exe` | [Download Windows (.exe)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-windows-amd64.exe) |
+| **Shortcut Install Windows Service (1-Klik)** | `Install-Grootech-SCADA-Service.bat` | [Download Install Service (.bat)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/Install-Grootech-SCADA-Service.bat) |
+| **Shortcut Restart Windows Service** | `Restart-Grootech-SCADA-Service.bat` | [Download Restart Service (.bat)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/Restart-Grootech-SCADA-Service.bat) |
+| **Shortcut Stop Windows Service** | `Stop-Grootech-SCADA-Service.bat` | [Download Stop Service (.bat)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/Stop-Grootech-SCADA-Service.bat) |
+| **Shortcut Uninstall Windows Service** | `Uninstall-Grootech-SCADA-Service.bat` | [Download Uninstall Service (.bat)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/Uninstall-Grootech-SCADA-Service.bat) |
+| **Linux / VPS (x64)** | `grootech-scada-linux-amd64` | [Download Linux (amd64)](https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-linux-amd64) |
 
----
+## Cara Cepat Pasang sebagai Windows Service (Auto-Start)
+1. Download **`grootech-scada-windows-amd64.zip`** lalu ekstrak ke folder permanen (mis. `C:\GrootechSCADA\`).
+2. Double-click **`Install-Grootech-SCADA-Service.bat`** dan klik **Yes** pada jendela Administrator (UAC).
+3. Service `GrootechSCADA` otomatis terpasang (*Startup Type: Automatic*) dan langsung aktif setiap PC menyala/restart.
+4. Buka browser ke `http://localhost:8080`.
 
-## Cara Cepat Menjalankan
-
-### Windows
-```powershell
-mkdir C:\GrootechSCADA
-cd C:\GrootechSCADA
-# Pindahkan grootech-scada-windows-amd64.exe ke folder ini, lalu jalankan:
-.\grootech-scada-windows-amd64.exe
-# Buka browser: http://localhost:8080
-```
-
-### Linux / VPS (Ubuntu / Debian)
-```bash
-mkdir -p /opt/grootech-scada && cd /opt/grootech-scada
-curl -L -o grootech-scada https://github.com/jpaproject/grootech-scada-releases/releases/download/v1.0.0/grootech-scada-linux-amd64
-chmod +x grootech-scada
-./grootech-scada
-# Buka browser: http://<IP-SERVER>:8080
-```
-
-> **Port Khusus (opsional):** Buat file `config.yaml` di folder yang sama:
-> ```yaml
-> server:
->   host: "0.0.0.0"
->   port: 8081
-> ```
+Halaman Release lengkap: [v1.0.0 Releases](https://github.com/jpaproject/grootech-scada-releases/releases/tag/v1.0.0)
